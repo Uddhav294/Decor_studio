@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uddhav Decor Co.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans">
+    <div class="max-w-3xl mx-auto p-6">
+        <h1 class="text-4xl font-bold text-center text-gray-800 mb-8">Uddhav Decor Co.</h1>
+        
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h2 class="text-2xl font-semibold mb-2">Handmade Fairy Light Jar</h2>
+            <p class="text-gray-600 mb-4">Perfect for room aesthetics and evening vibes.</p>
+            <p class="text-xl font-bold text-indigo-600 mb-4">₹450</p>
+            
+            <div class="flex flex-col gap-3">
+                <input type="text" id="customerName" placeholder="Your Name" class="border p-2 rounded">
+                <input type="text" id="customerInsta" placeholder="Your Instagram Handle" class="border p-2 rounded">
+                <button onclick="placeOrder()" class="bg-indigo-600 text-white py-2 px-4 rounded hover:bg-indigo-700 transition">
+                    Place Order
+                </button>
+            </div>
+            <p id="statusMessage" class="mt-4 text-center text-sm font-semibold"></p>
+        </div>
+    </div>
+
+    <script>
+        async function placeOrder() {
+            const name = document.getElementById('customerName').value;
+            const insta = document.getElementById('customerInsta').value;
+            const status = document.getElementById('statusMessage');
+
+            if (!name || !insta) {
+                status.innerText = "Please fill in all details.";
+                status.className = "mt-4 text-center text-sm font-semibold text-red-600";
+                return;
+            }
+
+            status.innerText = "Sending order...";
+            status.className = "mt-4 text-center text-sm font-semibold text-gray-600";
+
+            try {
+                const response = await fetch('/api/index', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ item: "Fairy Light Jar", name: name, instagram: insta })
+                });
+                
+                const data = await response.json();
+                status.innerText = data.message;
+                status.className = "mt-4 text-center text-sm font-semibold text-green-600";
+            } catch (error) {
+                status.innerText = "Error placing order. Try again.";
+                status.className = "mt-4 text-center text-sm font-semibold text-red-600";
+            }
+        }
+    </script>
+</body>
+</html>
